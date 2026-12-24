@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAHAB TradeDesk — Playbook Study</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--line:#263752;--text:#eef4ff;--muted:#a7b6cc;--gold:#d8b56d;--green:#37c98a;--amber:#f0b95c;--red:#ed7777;--blue:#7da9ef}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#09111e,#101d31 55%,#101827);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#f0d69a,#9f793d);display:grid;place-items:center;color:#182033;font-weight:900;font-size:20px}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:800}.top h1{font-size:22px;line-height:1.15;margin:2px 0 0}.pill{border:1px solid #35506d;background:#14243a;color:#b9c9df;padding:7px 11px;border-radius:99px;font-size:12px;white-space:nowrap}
+.intro{margin:0 0 22px;color:var(--muted);max-width:750px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.panel{background:rgba(18,29,48,.94);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 15px 45px #0002}.panel h2{font-size:16px;margin:0 0 16px}.section{padding:15px 0;border-top:1px solid var(--line)}.section:first-of-type{border-top:0;padding-top:0}.section-title{font-size:11px;letter-spacing:.13em;color:var(--gold);font-weight:800;margin-bottom:11px}.field{margin:0 0 14px}.field:last-child{margin-bottom:0}label{display:block;color:#dbe6f5;font-size:13px;font-weight:650;margin-bottom:7px}.hint{font-size:12px;color:var(--muted);margin-top:5px}.choices{display:flex;flex-wrap:wrap;gap:7px}.choice{position:relative}.choice input{position:absolute;opacity:0;pointer-events:none}.choice span{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 11px;border:1px solid #344964;background:#101a2b;color:#bdcbe0;border-radius:9px;cursor:pointer;font-size:13px;transition:.15s}.choice input:checked+span{border-color:var(--gold);background:#3b3428;color:#ffe4ae;box-shadow:inset 0 0 0 1px #d8b56d55}.choice span:hover{border-color:#7188a7}.select,select{width:100%;border:1px solid #344964;background:#101a2b;color:var(--text);border-radius:9px;padding:10px 11px;font:inherit;font-size:13px}.resultbox{position:sticky;top:18px}.result-status{display:inline-block;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:800;letter-spacing:.06em;background:#26364b;color:#c7d6eb}.result-status.green{background:#123d31;color:#8ef0c2}.result-status.amber{background:#49371d;color:#ffda91}.result-status.red{background:#49292d;color:#ffc0c0}.result h3{font-size:25px;line-height:1.16;margin:13px 0 9px}.result p{color:#c1cde0;margin:0 0 12px}.subbox{background:#0e1929;border:1px solid #263952;border-radius:12px;padding:13px;margin-top:13px}.subbox h4{font-size:12px;color:var(--gold);margin:0 0 7px;letter-spacing:.08em;text-transform:uppercase}.subbox ul{padding-left:18px;margin:0;color:#d2deee;font-size:13px}.subbox li{margin:5px 0}.tagrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.tag{font-size:11px;padding:4px 8px;border-radius:99px;border:1px solid #314660;color:#aebfd5}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.btn{border:1px solid #405978;background:#1a2b43;color:#eaf1fb;border-radius:9px;padding:9px 13px;cursor:pointer;font-weight:700}.btn.primary{background:linear-gradient(135deg,#e0c17f,#b88c49);border:0;color:#172032}.btn:hover{filter:brightness(1.1)}.foot{font-size:11px;color:#91a3bb;margin-top:18px;border-top:1px solid var(--line);padding-top:13px}.playbooks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.mini{border:1px solid var(--line);border-radius:12px;padding:12px;background:#101a2b}.mini strong{display:block;font-size:12px;color:var(--gold);margin-bottom:5px}.mini span{font-size:12px;color:var(--muted)}
+
+
+@media(max-width:760px){.layout{grid-template-columns:1fr}.resultbox{position:static}.playbooks{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.pill{white-space:normal}}
+@media print{body{background:#fff;color:#111}.panel,.mini{box-shadow:none;background:#fff;border-color:#aaa;color:#111}.intro,.hint,.foot,.result p,.subbox ul,.mini span{color:#333}.resultbox{position:static}.buttons{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark">D</div><div><div class="eyebrow">DAHAB TRADING ACADEMY</div><h1>Gold Market Playbook Study Dashboard</h1></div></div>
+    <div class="pill">XAUUSD · Historical / manual study</div>
+  </header>
+  <p class="intro">Yesterday’s Daily candle sets the default bias. The 1:00–5:00 AM New York H4 candle is then checked against it. If the main H4 candle agrees with the Daily, keep the Daily bias without needing an adjacent-candle confirmation. If it disagrees, either the H4 candle immediately before OR immediately after it must close in the main H4 candle’s direction to confirm a bias change.</p>
+  <main class="layout">
+    <section class="panel">
+      <h2>Daily market assessment</h2>
+      <div class="section">
+        <div class="section-title">01 — MARKET DIRECTION</div>
+        <div class="field"><label for="daily">Yesterday's Daily bias</label><div class="choices" data-name="daily"><label class="choice"><input type="radio" name="daily" value="Bullish"><span>Bullish</span></label><label class="choice"><input type="radio" name="daily" value="Bearish"><span>Bearish</span></label><label class="choice"><input type="radio" name="daily" value="Neutral" checked><span>Neutral</span></label></div></div>
+        <div class="field"><label>Today's London H4 bias</label><div class="choices" data-name="london"><label class="choice"><input type="radio" name="london" value="Bullish"><span>Bullish</span></label><label class="choice"><input type="radio" name="london" value="Bearish"><span>Bearish</span></label><label class="choice"><input type="radio" name="london" value="Neutral" checked><span>Neutral</span></label></div></div>
+        <div class="hint" id="alignment">No clear directional alignment selected.</div>
+        <div class="subbox" style="margin-top:12px">
+          <h4>1:00–5:00 AM NY H4 bias-change rule</h4>
+          <p class="hint" style="margin:0 0 10px"> <strong>Yesterday’s Daily direction is the default.</strong> First compare it with the main <strong>1:00–5:00 AM NY H4 close</strong>. If both directions match, keep the Daily bias; no neighboring H4 confirmation is needed. If the 1:00–5:00 AM candle closes opposite to the Daily, check the H4 candle immediately BEFORE it <strong>OR</strong> immediately AFTER it. Either one closing in the main candle’s direction confirms the bias change. If neither confirms, keep the Daily bias. Only completed candles count.</p>
+          <div class="field"><label for="h4before">H4 candle BEFORE 1:00–5:00 AM NY (previous H4)</label><select id="h4before"><option value="Unselected">Select candle direction</option><option value="Bullish">Bullish close (close above open)</option><option value="Bearish">Bearish close (close below open)</option><option value="Neutral">Doji / unclear</option></select></div>
+          <div class="field"><label for="h4anchor">1:00–5:00 AM NY H4 candle (reference direction)</label><select id="h4anchor"><option value="Unselected">Select candle direction</option><option value="Bullish">Bullish close (close above open)</option><option value="Bearish">Bearish close (close below open)</option><option value="Neutral">Doji / unclear</option></select></div>
+          <div class="field"><label for="h4after">H4 candle AFTER 1:00–5:00 AM NY (next H4)</label><select id="h4after"><option value="Unselected">Select candle direction</option><option value="Bullish">Bullish close (close above open)</option><option value="Bearish">Bearish close (close below open)</option><option value="Neutral">Doji / unclear</option></select></div>
+          <div class="hint" id="biasShiftResult" aria-live="polite">Yesterday’s Daily bias is the default. Select the 1:00–5:00 AM reference H4 candle. If it opposes the Daily, either adjacent H4 candle can confirm the change.</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">02 — MARKET CONDITION</div>
+        <div class="field"><label for="market">What is gold doing?</label><select id="market"><option value="Unclear">Not clear yet</option><option value="Trending">Trending / directional</option><option value="Ranging">Range-bound / choppy</option><option value="Extended">Already heavily extended</option></select></div>
+        <div class="field"><label for="range">Today's developing Daily range</label><select id="range"><option>Not measured</option><option>Below 800 pips</option><option>800–999 pips</option><option>1,000+ pips</option></select><div class="hint">Your source material treats approximately 1,000 pips as a Daily exhaustion warning for breakout continuation.</div></div>
+      </div>
+      <div class="section">
+        <div class="section-title">03 — PRICE-ACTION STAGE</div>
+        <div class="field"><label for="action">What has price actually done?</label><select id="action">
+          <option value="none">No confirmed setup yet</option>
+          <option value="p1">Breakout outside London H4 / Kilo, followed by retest</option>
+          <option value="p2wait">Liquidity sweep and candle closed back inside range</option>
+          <option value="p2">Sweep, close back inside, and rejection-candle break</option>
+          <option value="p3wait">Reached 100 / 200 / 300 London pips or 1,000 Daily pips</option>
+          <option value="p3">Extension level rejected with candle confirmation</option>
+        </select></div>
+        <div class="field"><label for="kilo">Static Kilo confluence (00, 20, 30, 50, 80)</label><select id="kilo"><option>Not checked</option><option>Yes</option><option>No</option></select></div>
+      </div>
+      <div class="section">
+        <div class="section-title">04 — SESSION</div>
+        <div class="field"><label for="session">Trading window</label><select id="session"><option>New York</option><option>Pre-COMEX</option><option>COMEX — 8:20 AM NY</option><option>10:00–11:00 AM NY</option><option>Other session</option></select></div>
+        <div class="field"><label for="news">High-impact news check</label><select id="news"><option value="unchecked">Not checked</option><option value="clear">No imminent high-impact release</option><option value="near">High-impact release approaching / just released</option></select></div>
+      </div>
+      <div class="buttons"><button class="btn primary" id="reset">Reset assessment</button><button class="btn" id="print">Print / Save PDF</button></div>
+    </section>
+    <aside class="panel resultbox">
+      <div class="section-title">SELECTOR RESULT</div>
+      <div class="subbox" style="margin:0 0 16px"><h4>DAILY BIAS DECISION</h4><h3 id="effectiveBias" style="font-size:22px;margin:4px 0 6px">Waiting for Daily bias</h3><p id="biasSummary" style="margin:0;color:#c1cde0;font-size:13px">Your selected Daily candle sets the default direction.</p></div>
+      <div class="result" aria-live="polite">
+        <span class="result-status" id="status">WAIT FOR MORE INFORMATION</span>
+        <h3 id="title">No clear playbook selected</h3>
+        <p id="explain">Complete the assessment. The dashboard will separate market context from actual entry confirmation.</p>
+        <div class="subbox"><h4>What to verify next</h4><ul id="verify"><li>Check Daily and London H4 context.</li><li>Map London H4 high/low, NYSE levels and Static Kilos.</li><li>Wait for a documented price-action trigger.</li></ul></div>
+        <div class="subbox"><h4>Important guardrails</h4><ul id="guardrails"><li>Do not choose an entry from bias alone.</li><li>Check the economic calendar.</li><li>Use a predefined invalidation and risk limit.</li></ul></div>
+        <div class="tagrow"><span class="tag" id="sessionTag">New York</span><span class="tag" id="kiloTag">Kilo: Not checked</span><span class="tag" id="alignTag">Alignment: unclear</span></div>
+      </div>
+      <div class="foot">This is an educational chart-study tool. It does not connect to a broker, execute orders, or issue live trading recommendations.</div>
+    </aside>
+  </main>
+  <div class="playbooks">
+    <div class="mini"><strong>PLAYBOOK 1 · CONTINUATION</strong><span>Body close outside the level → pullback/retest → entry trigger.</span></div>
+    <div class="mini"><strong>PLAYBOOK 2 · REVERSAL</strong><span>Liquidity sweep → close back inside → break of rejection candle.</span></div>
+    <div class="mini"><strong>PLAYBOOK 3 · EXTENSION</strong><span>London pip-ladder / Daily extension → assess exhaustion and confirmed rejection; also a profit-taking framework.</span></div>
+  </div>
+</div>
+<script>
+const $ = (selector) => document.querySelector(selector);
+const val = (name) => document.querySelector(`input[name="${name}"]:checked`).value;
+const setText = (id, text) => { const node = $('#' + id); if (node) node.textContent = text; };
+
+function getStudyBias() {
+  const yesterdayDaily = val('daily');
+  const h4Before = $('#h4before').value;
+  const h4Anchor = $('#h4anchor').value;
+  const h4After = $('#h4after').value;
+
+  // Yesterday's Daily candle is always the default direction.
+  let effectiveBias = yesterdayDaily;
+  let shift = 'default';
+  let message = '';
+
+  if (yesterdayDaily === 'Neutral') {
+    message = 'Yesterday’s Daily candle is marked neutral, so there is no bullish or bearish default to follow. This rule cannot determine a directional bias until a bullish or bearish Daily direction is selected.';
+  } else if (h4Anchor === 'Unselected') {
+    message = `Default study bias: ${yesterdayDaily.toLowerCase()}, following yesterday’s Daily candle. Select the completed 1:00–5:00 AM NY H4 candle to check whether the bias should change.`;
+  } else if (h4Anchor === 'Neutral') {
+    message = `The 1:00–5:00 AM NY H4 candle is doji/unclear. It does not oppose or confirm a new direction. Keep yesterday’s Daily bias: ${yesterdayDaily.toLowerCase()}.`;
+  } else if (h4Anchor === yesterdayDaily) {
+    // Main H4 agrees with the Daily: no adjacent confirmation is required.
+    effectiveBias = yesterdayDaily;
+    shift = 'aligned';
+    message = `DAILY BIAS MAINTAINED: Yesterday’s Daily candle and the 1:00–5:00 AM NY H4 candle both closed ${yesterdayDaily.toLowerCase()}. Keep the ${yesterdayDaily.toLowerCase()} bias. The previous and next H4 candles do not need to confirm when the main H4 already agrees with the Daily.`;
+  } else {
+    // Main H4 opposes the Daily: either adjacent H4 candle can confirm it.
+    const beforeConfirmed = h4Before === h4Anchor;
+    const afterConfirmed = h4After === h4Anchor;
+    const confirmedBy = beforeConfirmed && afterConfirmed
+      ? 'both the H4 candle immediately before and the H4 candle immediately after it'
+      : beforeConfirmed
+        ? 'the H4 candle immediately BEFORE the 1:00–5:00 AM candle'
+        : afterConfirmed
+          ? 'the H4 candle immediately AFTER the 1:00–5:00 AM candle'
+          : null;
+
+    if (confirmedBy) {
+      effectiveBias = h4Anchor;
+      shift = 'changed';
+      message = `BIAS CHANGE CONFIRMED: Yesterday’s Daily bias was ${yesterdayDaily.toLowerCase()}, but the main 1:00–5:00 AM NY H4 candle closed ${h4Anchor.toLowerCase()}. ${confirmedBy} also closed ${h4Anchor.toLowerCase()}. Either adjacent candle is enough. Change today’s study bias to ${h4Anchor.toLowerCase()}.`;
+    } else {
+      const previousSelected = h4Before !== 'Unselected';
+      const nextSelected = h4After !== 'Unselected';
+      if (!previousSelected && !nextSelected) {
+        shift = 'pending';
+        message = `WAITING FOR CONFIRMATION: Yesterday’s Daily bias is ${yesterdayDaily.toLowerCase()}, while the main 1:00–5:00 AM NY H4 candle is ${h4Anchor.toLowerCase()}. Because they disagree, check the previous H4 OR the next H4. Either one must close ${h4Anchor.toLowerCase()} to change the bias. Until then, keep ${yesterdayDaily.toLowerCase()}.`;
+      } else if (previousSelected && !nextSelected) {
+        shift = 'pending';
+        message = h4Before === 'Neutral'
+          ? `NOT CONFIRMED YET: The previous H4 candle is doji/unclear, so it does not confirm the ${h4Anchor.toLowerCase()} main candle. Check the next H4 candle. If it closes ${h4Anchor.toLowerCase()}, change the bias; otherwise keep the Daily ${yesterdayDaily.toLowerCase()} bias.`
+          : `NOT CONFIRMED YET: The previous H4 candle closed ${h4Before.toLowerCase()}, not in the ${h4Anchor.toLowerCase()} direction of the main candle. Check the next H4 candle. If it closes ${h4Anchor.toLowerCase()}, change the bias; otherwise keep the Daily ${yesterdayDaily.toLowerCase()} bias.`;
+      } else if (!previousSelected && nextSelected) {
+        shift = 'pending';
+        message = h4After === 'Neutral'
+          ? `NOT CONFIRMED YET: The next H4 candle is doji/unclear, so it does not confirm the ${h4Anchor.toLowerCase()} main candle. Check the previous H4 candle. If it closes ${h4Anchor.toLowerCase()}, change the bias; otherwise keep the Daily ${yesterdayDaily.toLowerCase()} bias.`
+          : `NOT CONFIRMED YET: The next H4 candle closed ${h4After.toLowerCase()}, not in the ${h4Anchor.toLowerCase()} direction of the main candle. Check the previous H4 candle. If it closes ${h4Anchor.toLowerCase()}, change the bias; otherwise keep the Daily ${yesterdayDaily.toLowerCase()} bias.`;
+      } else {
+        shift = 'unconfirmed';
+        message = `BIAS CHANGE NOT CONFIRMED: The main 1:00–5:00 AM NY H4 candle closed ${h4Anchor.toLowerCase()}, opposite to yesterday’s Daily ${yesterdayDaily.toLowerCase()} bias. Neither adjacent H4 candle closed ${h4Anchor.toLowerCase()}. Keep yesterday’s Daily bias: ${yesterdayDaily.toLowerCase()}.`;
+      }
+    }
+  }
+
+  return { yesterdayDaily, effectiveBias, shift, message };
+}
+function render() {
+  const bias = getStudyBias();
+  const daily = bias.effectiveBias;
+  const london = val('london');
+  const market = $('#market').value;
+  const range = $('#range').value;
+  const action = $('#action').value;
+  const kilo = $('#kilo').value;
+  const session = $('#session').value;
+  const news = $('#news').value;
+  const aligned = daily !== 'Neutral' && daily === london;
+  const mixed = daily !== 'Neutral' && london !== 'Neutral' && daily !== london;
+
+  setText('biasShiftResult', bias.message);
+  setText('effectiveBias', daily === 'Neutral' ? 'NO DIRECTIONAL DEFAULT' : daily.toUpperCase() + ' BIAS');
+  setText('biasSummary', bias.message);
+  const alignment = aligned
+    ? `Study bias and London H4 are aligned ${daily.toLowerCase()}.`
+    : mixed
+      ? `Study bias and London H4 are pointing in different directions.`
+      : 'No clear directional alignment selected.';
+  setText('alignment', alignment);
+  setText('sessionTag', session);
+  setText('kiloTag', 'Kilo: ' + kilo);
+  setText('alignTag', 'Alignment: ' + (aligned ? 'aligned' : mixed ? 'mixed' : 'unclear'));
+
+  let status = 'WAIT FOR MORE INFORMATION';
+  let cls = '';
+  let title = 'No clear playbook selected';
+  let explain = 'Your inputs do not establish a clear playbook match. More chart-study context is needed.';
+  let verify = ['Check yesterday’s Daily direction.', 'Use the completed 1:00–5:00 AM NY H4 candle as the main reference.', 'Check whether the H4 candle immediately before OR immediately after it closes in the same direction.', 'Map London H4 high/low, NYSE levels and Static Kilos.'];
+  let guards = ['This dashboard is for historical and educational study only.', 'Do not treat a bias label as an entry signal.', 'The 1:00–5:00 AM NY H4 candle is the main reference.', 'Adjacent H4 confirmation is required ONLY when the 1:00–5:00 AM H4 candle opposes yesterday’s Daily direction. Either the previous OR the next H4 candle can confirm.'];
+
+  if (bias.shift === 'changed') {
+    guards.unshift('The 1:00–5:00 AM NY reference candle is opposite to yesterday’s Daily bias, and at least one adjacent H4 candle (previous OR next) confirms the same direction; today’s study bias has flipped.');
+  } else if (bias.shift === 'aligned') {
+    guards.unshift('The 1:00–5:00 AM NY H4 candle already matches yesterday’s Daily direction. Keep the Daily bias; adjacent H4 confirmation is not required.');
+  } else if (bias.shift === 'pending' || bias.shift === 'unconfirmed') {
+    guards.unshift('The 1:00–5:00 AM NY H4 candle opposes yesterday’s Daily direction. Change bias only if either the previous OR the next H4 candle closes in the main H4 candle’s direction. Otherwise, keep the Daily bias.');
+  }
+  if (news === 'near') guards.unshift('The selected example includes a high-impact news window; note the unusual volatility in the study.');
+  if (range === '1,000+ pips') guards.unshift('Your source material describes a 1,000+ pip Daily range as an exhaustion warning for studying breakout continuation.');
+
+  if (action === 'p1') {
+    if (range === '1,000+ pips') {
+      status = 'PLAYBOOK 1 · EXHAUSTION FILTER'; cls = 'red'; title = 'Breakout example conflicts with the exhaustion filter';
+      explain = 'The selected example includes a breakout/retest, but the Daily range is marked 1,000+ pips. Review this as a possible exhaustion/no-breakout case in your historical study.';
+      verify = ['Check the Daily range measurement and the exact session.', 'Review whether the close and retest were genuine.', 'Record how the example behaved afterward; do not infer an outcome.'];
+    } else {
+      status = 'PLAYBOOK 1 · PATTERN CLASSIFICATION'; cls = 'green'; title = 'London H4 Breakout-Retest Continuation';
+      explain = 'The selected historical pattern resembles Playbook #1: body close beyond London H4 / Static Kilo, followed by a pullback and retest.';
+      verify = ['Check that the candle body closed beyond the level; a wick alone is not enough.', 'Review the retest of the broken level, Kilo, breakout open or confirmation zone.', 'Record whether the historical sequence followed through or failed.'];
+    }
+  } else if (action === 'p2') {
+    status = 'PLAYBOOK 2 · PATTERN CLASSIFICATION'; cls = 'green'; title = 'Liquidity Sweep & Fakeout Reversal';
+    explain = 'The selected historical sequence resembles Playbook #2: liquidity sweep, candle close back inside the range, then break of the rejection candle.';
+    verify = ['Check that the sweep is at a meaningful Daily, NYSE or London reference.', 'Confirm the candle body closed back inside the range.', 'Review whether the next candle broke the rejection candle.'];
+  } else if (action === 'p2wait') {
+    status = 'PLAYBOOK 2 · INCOMPLETE PATTERN'; cls = 'amber'; title = 'Liquidity sweep — confirmation incomplete';
+    explain = 'The selected example has a sweep and close back inside, but the documented sequence also looks for a break of the rejection candle.';
+    verify = ['Mark the rejection candle high and low in the historical chart.', 'Review what happened next.', 'Record whether the rejection held or price continued through the level.'];
+  } else if (action === 'p3') {
+    status = 'PLAYBOOK 3 · PATTERN CLASSIFICATION'; cls = 'green'; title = 'London Pip-Ladder Extension & Mean Reversion';
+    explain = 'The selected historical pattern resembles an extension-level rejection. Your source material also warns that strong one-way momentum can continue beyond these levels.';
+    verify = ['Measure from the correct London H4 high/low or Daily reference.', 'Review the actual extreme, Kilo confluence and Weekly/Monthly context.', 'Record whether a pullback followed; do not assume an extension must reverse.'];
+  } else if (action === 'p3wait') {
+    status = 'PLAYBOOK 3 · EXTENSION STUDY'; cls = 'amber'; title = 'Extension level reached — rejection not established';
+    explain = 'The selected example reached a London pip-ladder or Daily extension. This can be studied as an extension or profit-taking zone, not an automatic reversal.';
+    verify = ['Review whether momentum remained strong.', 'Look at the candles after the extension.', 'Separate an existing-trend profit-taking example from a mean-reversion example.'];
+  } else if (aligned && market === 'Trending' && range !== '1,000+ pips') {
+    status = 'PLAYBOOK 1 · CONTEXT STUDY'; cls = ''; title = 'Continuation context';
+    explain = 'The entered study bias and London H4 direction align, and the market condition is marked as trending. This is context only, not an entry signal.';
+    verify = ['Review whether a body close outside London H4 / Kilo occurred.', 'Then examine the pullback/retest.', 'Record examples where continuation failed as well as those where it continued.'];
+  } else if (mixed || market === 'Ranging') {
+    status = 'PLAYBOOK 2 · CONTEXT STUDY'; cls = ''; title = 'Range / mixed-direction context';
+    explain = 'Mixed Daily/H4 direction or a range may be useful context when studying Playbook #2. A real sweep and the full confirmation sequence still need to be examined.';
+    verify = ['Mark Daily/NYSE highs and lows and relevant London levels.', 'Review whether a sweep and close back inside occurred.', 'Check the next candle for the rejection break.'];
+  } else if (market === 'Extended' || range === '1,000+ pips') {
+    status = 'PLAYBOOK 3 · CONTEXT STUDY'; cls = 'amber'; title = 'Extended-market context';
+    explain = 'The entered example is marked as extended. Playbook #3 studies extension and possible pullback behavior, as well as profit-taking zones.';
+    verify = ['Map the 100/200/300 London ladder and Daily range.', 'Review momentum and broader Weekly/Monthly context.', 'Study the candles that followed the extension.'];
+  }
+
+  if (news === 'near' && cls === 'green') {
+    status += ' · NEWS CONTEXT'; cls = 'amber';
+    explain += ' The example is near a high-impact news event, so consider its volatility context.';
+  }
+
+  setText('status', status);
+  $('#status').className = 'result-status ' + cls;
+  setText('title', title);
+  setText('explain', explain);
+  const fill = (id, items) => {
+    const ul = $('#' + id); ul.innerHTML = '';
+    items.forEach(item => { const li = document.createElement('li'); li.textContent = item; ul.appendChild(li); });
+  };
+  fill('verify', verify);
+  fill('guardrails', guards);
+}
+
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('change', render));
+$('#reset').addEventListener('click', () => {
+  document.querySelector('input[name="daily"][value="Neutral"]').checked = true;
+  document.querySelector('input[name="london"][value="Neutral"]').checked = true;
+  $('#h4before').value = 'Unselected'; $('#h4anchor').value = 'Unselected'; $('#h4after').value = 'Unselected';
+  $('#market').value = 'Unclear'; $('#range').value = 'Not measured'; $('#action').value = 'none';
+  $('#kilo').value = 'Not checked'; $('#session').value = 'New York'; $('#news').value = 'unchecked';
+  render();
+});
+$('#print').addEventListener('click', () => window.print());
+render();
+</script>
+</body>
+</html>
